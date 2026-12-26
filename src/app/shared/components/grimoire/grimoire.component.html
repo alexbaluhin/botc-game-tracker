@@ -1,5 +1,7 @@
 @if (xmasSpecialGrimoire) {
-  <app-grimoire-star-center class="xmas-star-center"></app-grimoire-star-center>
+  <app-grimoire-star-center
+    class="xmas-star-center"
+    [style.--stars-scale]="starsScale()"></app-grimoire-star-center>
 } @else {
   <img
     class="red-circle"

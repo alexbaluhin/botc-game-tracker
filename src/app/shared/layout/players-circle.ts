@@ -18,6 +18,10 @@ const PLAYER_TOKEN_GAP = 28;
 // Space for the player name under the bottom token
 const PLAYER_NAME_HEIGHT = 24;
 const REMINDER_TO_PLAYER_TOKEN_RATIO = 0.6;
+// Original size of the stars in the center, and the part of the free space they take
+const STARS_SIZE = 276;
+const STARS_FILL_RATIO = 0.8;
+const STARS_MAX_FILL_RATIO = 0.95;
 
 export const positionPlayersInEllipse = (
   players: Player[],
@@ -147,12 +151,48 @@ export const calculateReminderTokenSize = (playersCount: number) =>
     calculatePlayerTokenSize(playersCount) * REMINDER_TO_PLAYER_TOKEN_RATIO
   );
 
-const doTokensFit = (playersCount: number, tokenSize: number) => {
-  const { horizontalRadius, verticalRadius } = calculateEllipseRadii(
+export const calculateStarsScale = (playersCount: number) => {
+  const tokenRadius = calculatePlayerTokenSize(playersCount) / 2;
+  const { horizontalRadius, verticalRadius } =
+    calculateScreenEllipseRadii(tokenRadius);
+  const freeSpace =
+    2 * (Math.min(horizontalRadius, verticalRadius) - tokenRadius);
+  const preferredScale = Math.max(
+    1,
+    (freeSpace * STARS_FILL_RATIO) / STARS_SIZE
+  );
+
+  // On small screens the original size does not fit, so shrink it to keep all stars visible
+  const distancesToPlayers = calculateEvenlySpacedAngles(
+    playersCount,
+    horizontalRadius,
+    verticalRadius
+  ).map(angle => {
+    const x = horizontalRadius * Math.cos(angle);
+    // Stars are in the center of the grimoire, players are moved up to fit the bottom name
+    const y = verticalRadius * Math.sin(angle) - PLAYER_NAME_HEIGHT / 2;
+    const distance = Math.hypot(x, y);
+    // The name is between the token and the stars for the players at the top
+    const nameSpace = y < 0 ? (PLAYER_NAME_HEIGHT * Math.abs(y)) / distance : 0;
+    return distance - tokenRadius - nameSpace;
+  });
+  const maxScale =
+    (2 * Math.min(...distancesToPlayers) * STARS_MAX_FILL_RATIO) / STARS_SIZE;
+
+  return Math.max(0, Math.min(preferredScale, maxScale));
+};
+
+const calculateScreenEllipseRadii = (tokenRadius: number) =>
+  calculateEllipseRadii(
     {
       width: window.innerWidth,
       height: window.innerHeight - GRIMOIRE_VERTICAL_OFFSET,
     },
+    tokenRadius
+  );
+
+const doTokensFit = (playersCount: number, tokenSize: number) => {
+  const { horizontalRadius, verticalRadius } = calculateScreenEllipseRadii(
     tokenSize / 2
   );
   // Ramanujan's approximation of the ellipse perimeter

@@ -12,6 +12,7 @@ import { Player, Reminder } from '../../types/common';
 import {
   calculatePlayerTokenSize,
   calculateReminderTokenSize,
+  calculateStarsScale,
 } from '../../layout/players-circle';
 import { GrimoireStarCenterComponent } from '../grimoire-star-center/grimoire-star-center.component';
 import { PlayerTokenComponent } from '../player-token/player-token.component';
@@ -48,6 +49,8 @@ export class GrimoireComponent {
   reminderTokenSize = computed(() =>
     calculateReminderTokenSize(this.players().length)
   );
+
+  starsScale = computed(() => calculateStarsScale(this.players().length));
 
   isDragging: boolean = false;
 
