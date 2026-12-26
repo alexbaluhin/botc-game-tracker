@@ -61,7 +61,7 @@ export class PlayersViewComponent {
         return;
       }
 
-      untracked(() => this.gameStore.calculatePlayersPositionsInCircle());
+      untracked(() => this.gameStore.calculatePlayersPositionsInEllipse());
     });
   }
 

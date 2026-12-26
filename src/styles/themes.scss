@@ -1,0 +1,72 @@
+:root {
+  color-scheme: dark;
+
+  // Grimoire color collection — Dark mode
+  --color-primary: #210847;
+  --color-primary-1: #39176D;
+  --color-primary-2: #593195;
+  --color-bg-light: #F0ECE4;
+  --color-bg-transparent: rgba(57, 23, 109, 0.4);
+  --color-secondary: #BBA485;
+  --color-text-primary: rgba(255, 255, 255, 0.95);
+  --color-text-secondary: rgba(255, 255, 255, 0.75);
+  --color-text-tertiary: rgba(255, 255, 255, 0.55);
+  --color-text: rgba(195, 172, 135, 0.95);
+  --color-text-bright: #FED3A0;
+  --color-seat: #BBA485;
+  --color-seat-edit: #26095B;
+  --color-token: #E9DEDA;
+  --color-token-selected: #FFF4F0;
+  --color-token-border: rgba(195, 172, 135, 0.95);
+  --color-chip-active: #6529AE;
+  --color-card-text: #3D1D0D;
+  --color-logo-border: #B690EF;
+  --color-shadow: #210847;
+
+  // Legacy aliases consumed by colors.scss
+  --color-high-light: var(--color-text-primary);
+  --color-medium-light: var(--color-text-secondary);
+  --color-low-light: var(--color-text-tertiary);
+
+  --app-background:
+    linear-gradient(
+      var(--color-bg-transparent),
+      var(--color-bg-transparent)
+    ),
+    url("../assets/images/other/background.jpg") repeat center center fixed;
+  --theme-toggle-shadow: 0 8px 24px var(--color-shadow);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  // Grimoire color collection — Light mode
+  --color-primary: #F9F7F3;
+  --color-primary-1: #F0ECE4;
+  --color-primary-2: #E0D8C8;
+  --color-bg-light: #F0ECE4;
+  --color-bg-transparent: rgba(249, 247, 243, 0.55);
+  --color-secondary: #735227;
+  --color-text-primary: rgba(46, 34, 28, 0.95);
+  --color-text-secondary: rgba(46, 34, 28, 0.75);
+  --color-text-tertiary: rgba(46, 34, 28, 0.55);
+  --color-text: rgba(46, 34, 28, 0.95);
+  --color-text-bright: #2E221C;
+  --color-seat: #735227;
+  --color-seat-edit: #EAE0F3;
+  --color-token: #FFFBF5;
+  --color-token-selected: #EBDCFB;
+  --color-token-border: #BBA485;
+  --color-chip-active: #CDB6E6;
+  --color-card-text: #3D1D0D;
+  --color-logo-border: #6F43A0;
+  --color-shadow: rgba(130, 98, 76, 0.25);
+
+  // Legacy aliases consumed by colors.scss
+  --color-high-light: var(--color-text-primary);
+  --color-medium-light: var(--color-text-secondary);
+  --color-low-light: var(--color-text-tertiary);
+
+  --app-background: var(--color-primary);
+  --theme-toggle-shadow: 0 8px 24px var(--color-shadow);
+}
