@@ -3,6 +3,7 @@ import { Dialog } from '@angular/cdk/dialog';
 import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
 import { NgOptimizedImage } from '@angular/common';
 import { Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { CharactersCountPerTypeHintComponent } from '../../../shared/components/characters-count-per-type-hint/characters-count-per-type-hint.component';
 import {
   ConfirmationDialogComponent,
@@ -28,6 +29,7 @@ export class GameHeaderComponent {
   gameShareService = inject(GameShareService);
   private dialog = inject(Dialog);
   private clipboard = inject(Clipboard);
+  private router = inject(Router);
 
   canUseMobileShare = 'share' in navigator;
   shareText = this.canUseMobileShare ? 'Share room' : 'Copy link to room';
@@ -45,6 +47,7 @@ export class GameHeaderComponent {
       .closed.subscribe(result => {
         if (result) {
           this.gameStore.resetGameState();
+          this.router.navigate(['/']);
         }
       });
   }

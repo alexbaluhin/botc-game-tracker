@@ -57,23 +57,14 @@ export class AppComponent implements OnInit {
         )
         .closed.subscribe(result => {
           if (result) {
-            /**
-             * because we need for PlayersViewComponent to be reinitiated, "reset -> navigate / -> set -> navigate /game" is used
-             * TODO: move code from PlayersViewComponent to router provider later
-             */
             this.dialog.closeAll();
-            this.gameStore.resetGameState();
-            this.router
-              .navigateByUrl('/', { skipLocationChange: true })
-              .then(() => {
-                this.gameStore.setGameStateFromSharedLink(gameStateFromLink);
-                this.router.navigate(['/game'], {
-                  queryParams: {
-                    share: null,
-                  },
-                  queryParamsHandling: 'merge',
-                });
-              });
+            this.gameStore.setGameStateFromSharedLink(gameStateFromLink);
+            this.router.navigate(['/game'], {
+              queryParams: {
+                share: null,
+              },
+              queryParamsHandling: 'merge',
+            });
           }
         });
     });
