@@ -2,7 +2,12 @@ import { Dialog } from '@angular/cdk/dialog';
 import { NgOptimizedImage } from '@angular/common';
 import { Component, effect, inject, OnInit, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
+import {
+  ActivatedRoute,
+  NavigationEnd,
+  Router,
+  RouterOutlet,
+} from '@angular/router';
 import { filter, map } from 'rxjs';
 import {
   ConfirmationDialogComponent,
@@ -28,6 +33,14 @@ export class AppComponent implements OnInit {
     )
   );
   router = inject(Router);
+  /** Only the players view has a header with the context menu (three dots) */
+  isContextMenuShown = toSignal(
+    this.router.events.pipe(
+      filter(event => event instanceof NavigationEnd),
+      map(event => event.urlAfterRedirects.split(/[?#]/)[0] === '/game')
+    ),
+    { initialValue: false }
+  );
   dialog = inject(Dialog);
   gameStore = inject(GameStore);
   gameShareService = inject(GameShareService);

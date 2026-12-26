@@ -10,7 +10,7 @@
   position: fixed;
   z-index: 1000;
   top: max(12px, env(safe-area-inset-top));
-  right: 56px;
+  right: 16px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -41,8 +41,13 @@
   }
 }
 
+// Leave space for the three dots on the right
+.theme-toggle.next-to-context-menu {
+  right: 56px;
+}
+
 @media (max-width: 480px) {
-  .theme-toggle {
+  .theme-toggle.next-to-context-menu {
     right: 48px;
   }
 }

@@ -2,6 +2,7 @@
 
 <button
   class="theme-toggle"
+  [class.next-to-context-menu]="isContextMenuShown()"
   type="button"
   [attr.aria-label]="isLightMode() ? 'Switch to dark mode' : 'Switch to light mode'"
   [attr.title]="isLightMode() ? 'Switch to dark mode' : 'Switch to light mode'"
