@@ -7,8 +7,17 @@
   [attr.title]="isLightMode() ? 'Switch to dark mode' : 'Switch to light mode'"
   [attr.aria-pressed]="isLightMode()"
   (click)="toggleTheme()">
-  <span class="theme-toggle__icon" aria-hidden="true"></span>
-  <span class="theme-toggle__label">
-    {{ isLightMode() ? 'Dark' : 'Light' }}
-  </span>
+  @if (isLightMode()) {
+    <img
+      ngSrc="./assets/icons/utility/sun.svg"
+      width="22"
+      height="22"
+      alt="" />
+  } @else {
+    <img
+      ngSrc="./assets/icons/utility/moon.svg"
+      width="22"
+      height="22"
+      alt="" />
+  }
 </button>

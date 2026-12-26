@@ -1,9 +1,16 @@
-@use "colors" as color;
+@use 'colors' as color;
 
 header {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  padding: 21px 16px 0;
+  // Content is on the same line with the theme toggle of AppComponent
+  padding: 18px 16px 3px;
+}
+
+app-characters-count-per-type-hint,
+.context-button {
+  display: flex;
 }
 
 .context-button,
