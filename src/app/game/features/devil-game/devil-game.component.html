@@ -1,23 +1,47 @@
 @for (circle of data.circles; track $index) {
+  @let isFarmerSad = sadFarmerCircles().includes($index);
   <div
     class="circle"
-    [class.active]="devilCircle() === $index"
-    [class.punched]="punchedCircle() === $index"
+    [class.active]="devilCircle() === $index || farmerCircle() === $index"
     [style.left.px]="circle.x"
     [style.top.px]="circle.y"
     [style.--size.px]="circle.size"
     (pointerdown)="punch($index); $event.stopPropagation()">
     <div class="hole"></div>
-    <div class="devil-mask">
+    <div class="mask">
       <img
         class="devil"
+        [class.up]="devilCircle() === $index"
+        [class.punched]="punchedDevilCircle() === $index"
         ngSrc="./assets/images/other/pixel-devil.png"
         width="1254"
         height="1254"
         loading="eager"
         draggable="false"
         alt="" />
+      <img
+        class="farmer"
+        [class.up]="farmerCircle() === $index"
+        ngSrc="./assets/images/other/pixel-farmer.png"
+        width="1254"
+        height="1254"
+        loading="eager"
+        draggable="false"
+        alt="" />
+      <img
+        class="farmer"
+        [class.up]="isFarmerSad"
+        [class.punched]="isFarmerSad"
+        ngSrc="./assets/images/other/pixel-farmer-sad.png"
+        width="1254"
+        height="1254"
+        loading="eager"
+        draggable="false"
+        alt="" />
     </div>
+    @if (isFarmerSad) {
+      <div class="penalty">-{{ farmerPenalty }}</div>
+    }
   </div>
 }
 
@@ -29,6 +53,7 @@
   @switch (phase()) {
     @case ('ready') {
       <h1 class="subtitle">Punch the devil!</h1>
+      <div>But not the farmer</div>
     }
     @case ('playing') {
       <div class="score">{{ score() }}</div>
