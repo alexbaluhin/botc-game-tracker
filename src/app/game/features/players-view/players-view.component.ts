@@ -12,9 +12,14 @@ import {
 import { ActionBarComponent } from '../../../shared/components/action-bar/action-bar.component';
 import { GrimoireComponent } from '../../../shared/components/grimoire/grimoire.component';
 import { GameStore } from '../../../shared/data-access/game-state-store';
+import { getPlayerCircles } from '../../../shared/layout/players-circle';
 import { GrimoireService } from '../../data-access/grimoire.service';
 import { GameHeaderComponent } from '../../ui/game-header/game-header.component';
 import { GameNavComponent } from '../../ui/game-nav/game-nav.component';
+import {
+  DevilGameComponent,
+  DevilGameData,
+} from '../devil-game/devil-game.component';
 import {
   PlayerEditModalComponent,
   PlayerEditModalData,
@@ -62,6 +67,26 @@ export class PlayersViewComponent {
       }
 
       untracked(() => this.gameStore.calculatePlayersPositionsInEllipse());
+    });
+  }
+
+  startDevilGame() {
+    const grimoireRect: DOMRect =
+      this.grimoireElement().nativeElement.getBoundingClientRect();
+    this.dialog.open<void, DevilGameData>(DevilGameComponent, {
+      data: {
+        circles: getPlayerCircles(this.gameStore.players(), grimoireRect),
+        center: {
+          x: grimoireRect.left + grimoireRect.width / 2,
+          y: grimoireRect.top + grimoireRect.height / 2,
+        },
+      },
+      width: '100vw',
+      maxWidth: '100vw',
+      height: '100dvh',
+      hasBackdrop: false,
+      autoFocus: 'h1',
+      ariaLabel: 'Punch the devil',
     });
   }
 

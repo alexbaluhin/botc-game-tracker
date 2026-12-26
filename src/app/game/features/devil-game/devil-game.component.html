@@ -1,0 +1,54 @@
+@for (circle of data.circles; track $index) {
+  <div
+    class="circle"
+    [class.active]="devilCircle() === $index"
+    [class.punched]="punchedCircle() === $index"
+    [style.left.px]="circle.x"
+    [style.top.px]="circle.y"
+    [style.--size.px]="circle.size"
+    (pointerdown)="punch($index); $event.stopPropagation()">
+    <div class="hole"></div>
+    <div class="devil-mask">
+      <img
+        class="devil"
+        ngSrc="./assets/images/other/pixel-devil.png"
+        width="1254"
+        height="1254"
+        loading="eager"
+        draggable="false"
+        alt="" />
+    </div>
+  </div>
+}
+
+<div
+  class="center"
+  [class.over]="phase() === 'over'"
+  [style.left.px]="data.center.x"
+  [style.top.px]="data.center.y">
+  @switch (phase()) {
+    @case ('ready') {
+      <h1 class="subtitle">Punch the devil!</h1>
+    }
+    @case ('playing') {
+      <div class="score">{{ score() }}</div>
+    }
+    @case ('over') {
+      <h1 class="subtitle">{{ gameOverReason() }}</h1>
+      <div class="score">{{ score() }}</div>
+      @if (isNewHighScore()) {
+        <div class="record">New high score!</div>
+      }
+      <dl>
+        <dt>Your best</dt>
+        <dd>{{ highScore() }}</dd>
+        <dt>Storyteller</dt>
+        <dd>{{ storytellerScore }}</dd>
+      </dl>
+      @if (score() > storytellerScore) {
+        <div class="record">You beat the Storyteller!</div>
+      }
+      <app-button (buttonClicked)="dialogRef.close()">Go back</app-button>
+    }
+  }
+</div>

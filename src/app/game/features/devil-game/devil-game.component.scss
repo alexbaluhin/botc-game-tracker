@@ -1,0 +1,133 @@
+:host {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: #fed3a0;
+  // The game looks the same in both themes
+  --color-secondary: #fed3a0;
+  --color-primary-2: #8f2a1a;
+  --color-text-bright: #fed3a0;
+  background: radial-gradient(circle, #6d1414, #1c0505 75%);
+  animation: appear 500ms ease-out;
+  touch-action: none;
+  user-select: none;
+}
+
+.circle {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  &.active,
+  &.punched {
+    z-index: 1;
+  }
+}
+
+.hole {
+  height: 100%;
+  box-sizing: border-box;
+  border: 2px solid #8f2a1a;
+  border-radius: 50%;
+  background: radial-gradient(#000 40%, #3a0a0a);
+}
+
+// Hides the devil below the circle, but lets the horns stick out above it
+.devil-mask {
+  position: absolute;
+  inset: -25% 0 0;
+  overflow: hidden;
+  border-radius: 0 0 calc(var(--size) / 2) calc(var(--size) / 2);
+}
+
+.devil {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  transform: translateY(105%);
+  transition: transform calc(150ms / var(--speed)) ease-out;
+  .active & {
+    transform: translateY(-4%);
+  }
+  .punched & {
+    animation: punched calc(300ms / var(--speed)) ease-in;
+  }
+}
+
+.center {
+  position: absolute;
+  z-index: 2;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  &.over {
+    min-width: 220px;
+    padding: 20px;
+    border: 2px solid #8f2a1a;
+    border-radius: 16px;
+    background: #1c0505f2;
+    // Late punches should not press the button
+    animation: enable-clicks 800ms forwards;
+  }
+}
+
+h1 {
+  margin: 0;
+  outline: none;
+}
+
+.score {
+  font:
+    700 56px/1.2 'Inter',
+    sans-serif;
+}
+
+.record {
+  color: #ffb300;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 24px;
+  margin: 12px 0;
+  text-align: left;
+}
+
+dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+app-button {
+  margin-top: 8px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes punched {
+  from {
+    transform: translateY(-4%);
+  }
+  40% {
+    transform: translateY(12%) scale(1.15, 0.7) rotate(-8deg);
+  }
+}
+
+@keyframes enable-clicks {
+  from,
+  99% {
+    pointer-events: none;
+  }
+  to {
+    pointer-events: auto;
+  }
+}

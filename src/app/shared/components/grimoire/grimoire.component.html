@@ -1,7 +1,10 @@
 @if (xmasSpecialGrimoire) {
   <app-grimoire-star-center
     class="xmas-star-center"
-    [style.--stars-scale]="starsScale()"></app-grimoire-star-center>
+    [style.--stars-scale]="starsScale()"
+    [style.--star-scale]="starScale()"
+    [catchable]="!setupMode()"
+    (devilSummoned)="devilSummoned.emit()"></app-grimoire-star-center>
 } @else {
   <img
     class="red-circle"

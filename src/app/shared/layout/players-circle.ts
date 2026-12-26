@@ -21,7 +21,32 @@ const REMINDER_TO_PLAYER_TOKEN_RATIO = 0.6;
 // Original size of the stars in the center, and the part of the free space they take
 const STARS_SIZE = 276;
 const STARS_FILL_RATIO = 0.8;
-const STARS_MAX_FILL_RATIO = 0.95;
+// Distance from the center to the stars, and the space to keep around them
+export const STARS_RING_RADIUS = 123;
+const STARS_GAP = 4;
+const STAR_SIZE = 12;
+const MIN_STAR_SIZE = 16;
+const STAR_ENLARGEMENT = 1.6;
+// Neighbouring stars start to overlap above this scale
+const MAX_STAR_SCALE = 4;
+
+/** Circle of the player on the screen, x and y are the top left corner */
+export type PlayerCircle = { x: number; y: number; size: number };
+
+export const getPlayerCircles = (
+  players: Player[],
+  grimoireDimensions: DOMRect
+): PlayerCircle[] => {
+  const size = calculatePlayerTokenSize(players.length);
+  return players.map(({ positionInGrimoire }) => ({
+    x:
+      grimoireDimensions.left +
+      positionInGrimoire.x +
+      PLAYER_TOKEN_HORIZONTAL_SPACE / 2,
+    y: grimoireDimensions.top + positionInGrimoire.y,
+    size,
+  }));
+};
 
 export const positionPlayersInEllipse = (
   players: Player[],
@@ -176,11 +201,21 @@ export const calculateStarsScale = (playersCount: number) => {
     const nameSpace = y < 0 ? (PLAYER_NAME_HEIGHT * Math.abs(y)) / distance : 0;
     return distance - tokenRadius - nameSpace;
   });
-  const maxScale =
-    (2 * Math.min(...distancesToPlayers) * STARS_MAX_FILL_RATIO) / STARS_SIZE;
+  const freeRadius = Math.min(...distancesToPlayers) - STARS_GAP;
+  const maxScale = Math.min(
+    (freeRadius - MIN_STAR_SIZE / 2) / STARS_RING_RADIUS,
+    freeRadius / (STARS_RING_RADIUS + (STAR_SIZE * STAR_ENLARGEMENT) / 2)
+  );
 
-  return Math.max(0, Math.min(preferredScale, maxScale));
+  return Math.max(0.1, Math.min(preferredScale, maxScale));
 };
+
+/** Scale of a single star, applied on top of the scale of the whole ring */
+export const calculateStarScale = (starsScale: number) =>
+  Math.min(
+    MAX_STAR_SCALE,
+    Math.max(STAR_ENLARGEMENT, MIN_STAR_SIZE / (STAR_SIZE * starsScale))
+  );
 
 const calculateScreenEllipseRadii = (tokenRadius: number) =>
   calculateEllipseRadii(
