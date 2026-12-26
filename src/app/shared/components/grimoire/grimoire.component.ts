@@ -72,28 +72,19 @@ export class GrimoireComponent {
     }
   }
 
-  playerTokenDraggingEnd(event: CdkDragEnd, index: number, player: Player) {
+  playerTokenDraggingEnd(event: CdkDragEnd, index: number) {
     this.playerTokenMoved.emit({
       index,
-      position: {
-        x: player.positionInGrimoire.x + event.distance.x,
-        y: player.positionInGrimoire.y + event.distance.y,
-      },
+      // event.distance follows the pointer even outside of the boundary
+      position: event.source.getFreeDragPosition(),
     });
     this.draggingEnd();
   }
 
-  reminderTokenDraggingEnd(
-    event: CdkDragEnd,
-    index: number,
-    reminder: Reminder
-  ) {
+  reminderTokenDraggingEnd(event: CdkDragEnd, index: number) {
     this.reminderTokenMoved.emit({
       index,
-      position: {
-        x: reminder.positionInGrimoire.x + event.distance.x,
-        y: reminder.positionInGrimoire.y + event.distance.y,
-      },
+      position: event.source.getFreeDragPosition(),
     });
     this.draggingEnd();
   }

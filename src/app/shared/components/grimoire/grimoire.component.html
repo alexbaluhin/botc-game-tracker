@@ -29,9 +29,7 @@
     [cdkDragFreeDragPosition]="player.positionInGrimoire"
     [cdkDragDisabled]="setupMode()"
     (cdkDragStarted)="isDragging = true"
-    (cdkDragEnded)="
-      playerTokenDraggingEnd($event, i, player)
-    "></app-player-token>
+    (cdkDragEnded)="playerTokenDraggingEnd($event, i)"></app-player-token>
 }
 
 @for (reminder of reminders(); track reminder; let i = $index) {
@@ -45,7 +43,5 @@
     [cdkDragFreeDragPosition]="reminder.positionInGrimoire"
     [cdkDragDisabled]="setupMode()"
     (cdkDragStarted)="isDragging = true"
-    (cdkDragEnded)="
-      reminderTokenDraggingEnd($event, i, reminder)
-    "></app-reminder-token>
+    (cdkDragEnded)="reminderTokenDraggingEnd($event, i)"></app-reminder-token>
 }
