@@ -210,7 +210,7 @@ export const GameStore = signalStore(
     },
     resetGameState() {
       window.localStorage.removeItem('game-setup');
-      window.location.reload();
+      patchState(store, () => defaultInitialState);
     },
     calculatePlayersPositionsInCircle() {
       const grimoireElement = grimoireService.getGrimoireElement();

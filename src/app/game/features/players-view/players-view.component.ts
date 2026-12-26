@@ -5,8 +5,9 @@ import {
   ElementRef,
   inject,
   viewChild,
-  afterNextRender,
+  afterRenderEffect,
   Injector,
+  untracked,
 } from '@angular/core';
 import { ActionBarComponent } from '../../../shared/components/action-bar/action-bar.component';
 import { GrimoireComponent } from '../../../shared/components/grimoire/grimoire.component';
@@ -48,16 +49,19 @@ export class PlayersViewComponent {
   );
 
   constructor() {
-    afterNextRender(() => {
+    afterRenderEffect(() => {
       this.grimoireService.setGrimoireElement(
         this.grimoireElement().nativeElement
       );
 
-      if (this.gameStore.arePlayersPositionsCalculated()) {
+      if (
+        !this.gameStore.gameWasSetUp() ||
+        this.gameStore.arePlayersPositionsCalculated()
+      ) {
         return;
       }
 
-      this.gameStore.calculatePlayersPositionsInCircle();
+      untracked(() => this.gameStore.calculatePlayersPositionsInCircle());
     });
   }
 
