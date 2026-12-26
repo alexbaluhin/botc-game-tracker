@@ -9,7 +9,10 @@ import {
   output,
 } from '@angular/core';
 import { Player, Reminder } from '../../types/common';
-import { calculatePlayerTokenSize } from '../../layout/players-circle';
+import {
+  calculatePlayerTokenSize,
+  calculateReminderTokenSize,
+} from '../../layout/players-circle';
 import { GrimoireStarCenterComponent } from '../grimoire-star-center/grimoire-star-center.component';
 import { PlayerTokenComponent } from '../player-token/player-token.component';
 import { ReminderTokenComponent } from '../reminder-token/reminder-token.component';
@@ -42,7 +45,9 @@ export class GrimoireComponent {
   playerTokenSize = computed(() =>
     calculatePlayerTokenSize(this.players().length)
   );
-  reminderTokenSize = computed(() => 40); // TODO: calculate its
+  reminderTokenSize = computed(() =>
+    calculateReminderTokenSize(this.players().length)
+  );
 
   isDragging: boolean = false;
 

@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { GameModalComponent } from '../../../shared/components/game-modal/game-modal.component';
 import { ReminderTokenComponent } from '../../../shared/components/reminder-token/reminder-token.component';
 import { GameStore } from '../../../shared/data-access/game-state-store';
+import { calculateReminderTokenSize } from '../../../shared/layout/players-circle';
 import { Reminder } from '../../../shared/types/common';
 import { GrimoireService } from '../../data-access/grimoire.service';
 
@@ -23,8 +24,10 @@ export class AddReminderModalComponent {
     const domRect = this.grimoireService
       .getGrimoireElement()!
       .getBoundingClientRect();
-    const centerX = domRect.width / 2 - 20;
-    const centerY = domRect.height / 2 - 20;
+    const tokenRadius =
+      calculateReminderTokenSize(this.gameStore.players().length) / 2;
+    const centerX = domRect.width / 2 - tokenRadius;
+    const centerY = domRect.height / 2 - tokenRadius;
     return this.gameStore.characters().reduce(
       (reminders, character) => [
         ...reminders,

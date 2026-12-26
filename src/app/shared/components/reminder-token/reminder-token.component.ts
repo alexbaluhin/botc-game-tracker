@@ -17,6 +17,4 @@ export class ReminderTokenComponent {
   size = input<number>(smallestReminderTokenSize);
 
   tokenSizeStyle = computed(() => `${this.size()}px`);
-  tokenBorderSize = 2;
-  largeImageSize = computed(() => this.size() - this.tokenBorderSize * 2);
 }

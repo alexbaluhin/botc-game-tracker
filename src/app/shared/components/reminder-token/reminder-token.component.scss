@@ -1,5 +1,5 @@
-@use "variables" as var;
-@use "colors" as color;
+@use 'variables' as var;
+@use 'colors' as color;
 
 :host {
   position: relative;
@@ -22,5 +22,8 @@
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
+    // NgOptimizedImage does not allow to change width and height inputs, so the size is set here
+    width: calc(var(--token-size) - 4px);
+    height: calc(var(--token-size) - 4px);
   }
 }
