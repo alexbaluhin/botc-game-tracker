@@ -1,0 +1,67 @@
+:host {
+  position: absolute;
+  inset: 0;
+  color: var(--color-secondary);
+  transition: color 600ms ease;
+  &.burning {
+    color: #ff7a1a;
+  }
+}
+
+svg {
+  position: absolute;
+  overflow: visible;
+}
+
+path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: draw 1000ms ease-in-out backwards;
+}
+
+:host(.burning) svg {
+  filter: drop-shadow(0 0 6px #ff3d00);
+}
+
+.flame {
+  position: absolute;
+  aspect-ratio: 0.55;
+  border-radius: 50% 50% 50% 50% / 85% 85% 15% 15%;
+  filter: blur(1px);
+  background: radial-gradient(
+    ellipse at 50% 80%,
+    #fff3b0,
+    #ffb300 30%,
+    #ff4d00 60%,
+    transparent 75%
+  );
+  transform-origin: 50% 100%;
+  translate: -50% -85%;
+  opacity: 0;
+  animation: burn 800ms ease-out infinite;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes burn {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  25% {
+    opacity: 0.9;
+    transform: scale(1, 1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.2, 1.3);
+  }
+}

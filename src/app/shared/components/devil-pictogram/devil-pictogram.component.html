@@ -1,0 +1,21 @@
+<svg width="276" height="266" viewBox="0 0 276 266" aria-hidden="true">
+  <path
+    pathLength="1"
+    d="M52 14Q30 34 38 58Q46 92 72 118L90 196L138 242L186 196L204 118Q230 92 238 58Q246 34 224 14Q222 66 176 84Q138 70 100 84Q54 66 52 14Z" />
+  <path pathLength="1" d="M90 120L128 140" />
+  <path pathLength="1" d="M186 120L148 140" />
+  <path
+    pathLength="1"
+    d="M104 178L115 192L126 180L138 194L150 180L161 192L172 178" />
+</svg>
+
+@if (burning()) {
+  @for (flame of flames; track $index) {
+    <span
+      class="flame"
+      [style.left.px]="flame.x"
+      [style.top.px]="flame.y"
+      [style.width.px]="flame.size"
+      [style.animation-delay.ms]="flame.delay"></span>
+  }
+}

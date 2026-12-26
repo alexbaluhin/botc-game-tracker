@@ -23,6 +23,7 @@ body {
   user-select: none;           /* standard */
 }
 
-:root[data-theme="light"] img[src*="/icons/utility/"]:not([src*="arrow-back.svg"]) {
+:root[data-theme="light"] img[src*="/icons/utility/"]:not([src*="arrow-back.svg"]),
+:root[data-theme="light"] app-icon-button img {
   filter: brightness(0) saturate(100%) opacity(0.78);
 }

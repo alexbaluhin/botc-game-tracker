@@ -9,7 +9,12 @@ import {
   output,
 } from '@angular/core';
 import { Player, Reminder } from '../../types/common';
-import { calculatePlayerTokenSize } from '../../layout/players-circle';
+import {
+  calculatePlayerTokenSize,
+  calculateReminderTokenSize,
+  calculateStarScale,
+  calculateStarsScale,
+} from '../../layout/players-circle';
 import { GrimoireStarCenterComponent } from '../grimoire-star-center/grimoire-star-center.component';
 import { PlayerTokenComponent } from '../player-token/player-token.component';
 import { ReminderTokenComponent } from '../reminder-token/reminder-token.component';
@@ -37,12 +42,19 @@ export class GrimoireComponent {
   reminderClicked = output<number>();
   reminderTokenMoved = output<{ index: number; position: Point }>();
 
+  devilSummoned = output<void>();
+
   grimoireElement = inject<ElementRef<HTMLElement>>(ElementRef);
 
   playerTokenSize = computed(() =>
     calculatePlayerTokenSize(this.players().length)
   );
-  reminderTokenSize = computed(() => 40); // TODO: calculate its
+  reminderTokenSize = computed(() =>
+    calculateReminderTokenSize(this.players().length)
+  );
+
+  starsScale = computed(() => calculateStarsScale(this.players().length));
+  starScale = computed(() => calculateStarScale(this.starsScale()));
 
   isDragging: boolean = false;
 
@@ -60,28 +72,19 @@ export class GrimoireComponent {
     }
   }
 
-  playerTokenDraggingEnd(event: CdkDragEnd, index: number, player: Player) {
+  playerTokenDraggingEnd(event: CdkDragEnd, index: number) {
     this.playerTokenMoved.emit({
       index,
-      position: {
-        x: player.positionInGrimoire.x + event.distance.x,
-        y: player.positionInGrimoire.y + event.distance.y,
-      },
+      // event.distance follows the pointer even outside of the boundary
+      position: event.source.getFreeDragPosition(),
     });
     this.draggingEnd();
   }
 
-  reminderTokenDraggingEnd(
-    event: CdkDragEnd,
-    index: number,
-    reminder: Reminder
-  ) {
+  reminderTokenDraggingEnd(event: CdkDragEnd, index: number) {
     this.reminderTokenMoved.emit({
       index,
-      position: {
-        x: reminder.positionInGrimoire.x + event.distance.x,
-        y: reminder.positionInGrimoire.y + event.distance.y,
-      },
+      position: event.source.getFreeDragPosition(),
     });
     this.draggingEnd();
   }
