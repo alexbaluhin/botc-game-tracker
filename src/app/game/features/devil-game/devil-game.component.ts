@@ -6,7 +6,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
 import { PlayerCircle } from '../../../shared/layout/players-circle';
 
 /** The score of the storyteller (author of the app), for others to beat */
-const STORYTELLER_SCORE = 20;
+const STORYTELLER_SCORE = 36;
 const HIGH_SCORE_STORAGE_KEY = 'botc-devil-game-high-score';
 
 const START_DELAY = 1500;
